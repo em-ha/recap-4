@@ -4,9 +4,14 @@ import ColorForm from "./Components/ColorForm/ColorForm";
 import "./App.css";
 import { useState } from "react";
 import { nanoid } from "nanoid";
+import { initialThemes } from "./lib/themes";
+import ThemeSelector from "./Components/ThemeSelector/ThemeSelector";
+
 
 function App() {
   const [colors, setColors] = useState(initialColors);
+  const [themes, setThemes] = useState(initialThemes);
+  const [selectedThemeId, setSelectThemeId] = useState("t1");
   function handleAddColor(newColor) {
     const colorWithId = { ...newColor, id: nanoid() };
     const updateColors = [colorWithId, ...colors];
@@ -31,6 +36,7 @@ function App() {
   return (
     <>
       <h2>Theme Creator</h2>
+      <ThemeSelector themes={themes} />
       <ColorForm onSubmitColor={handleAddColor} />
       {colors.map((color) => (
         <Color key={color.id} color={color} onDeleteColor={handleDeleteColor} onEditColor={handleEditColor} />
