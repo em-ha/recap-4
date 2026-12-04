@@ -27,7 +27,7 @@ const selectedColors = colors.filter((color) => (
     if (theme.id === selectedThemeId) {
       return {
         ...theme,
-        colors: theme.colors.filter((colorId) => colorId !== id),
+        colors: [colorWithId.id, ...theme.colors],
       };
     
     } else {
@@ -39,6 +39,17 @@ const selectedColors = colors.filter((color) => (
   function handleDeleteColor(id) {
     const updatedColors = colors.filter((color) => color.id !== id);
     setColors(updatedColors);
+   const updatedThemes = themes.map((theme) => {
+      if (theme.id === selectedThemeId) {
+        return {
+  ...theme,
+  colors: theme.colors.filter((colorId) => colorId !== id),
+};
+} else {
+  return theme;
+}
+});
+setThemes(updatedThemes);
   }
   function handleEditColor(id, updateColor) {
     const updateColors = colors.map((color) => {

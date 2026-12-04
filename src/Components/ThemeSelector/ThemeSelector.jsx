@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ThemeForm from "../ThemeForm/ThemeForm";
 
 export default function ThemeSelector({ themes, selectedThemeId, onSelectTheme }) {
 const [isAddingTheme, setIsAddingTheme] = useState(false);
@@ -10,6 +11,7 @@ return (
     ))}
   </select>
   <button onClick={() => setIsAddingTheme(true)}>Add</button>
+  {isAddingTheme &&   <ThemeForm onCancel={() => setIsAddingTheme(false)} />}
   </>
   )
 }
