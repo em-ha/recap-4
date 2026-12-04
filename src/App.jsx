@@ -11,12 +11,30 @@ import ThemeSelector from "./Components/ThemeSelector/ThemeSelector";
 function App() {
   const [colors, setColors] = useState(initialColors);
   const [themes, setThemes] = useState(initialThemes);
-  const [selectedThemeId, setSelectThemeId] = useState("t1");
+  const [selectedThemeId, setSelectedThemeId] = useState("t1");
+  const selectedTheme = themes.find(
+  (themes) => themes.id === selectedThemeId
+);
+const selectedColors = colors.filter((color) => (
+ selectedTheme.colors.includes(color.id)
+));
   function handleAddColor(newColor) {
     const colorWithId = { ...newColor, id: nanoid() };
     const updateColors = [colorWithId, ...colors];
     console.log(colorWithId);
   setColors(updateColors);
+  const updatedThemes = themes.map((theme) => {
+    if (theme.id === selectedThemeId) {
+      return {
+        ...theme,
+        colors: theme.colors.filter((colorId) => colorId !== id),
+      };
+    
+    } else {
+    return theme;
+}
+  });  
+  setThemes(updatedThemes);
   }
   function handleDeleteColor(id) {
     const updatedColors = colors.filter((color) => color.id !== id);
@@ -36,12 +54,12 @@ function App() {
   return (
     <>
       <h2>Theme Creator</h2>
-      <ThemeSelector themes={themes} />
+      <ThemeSelector themes={themes} selectedThemeId={selectedThemeId} onSelectTheme={setSelectedThemeId}/>
       <ColorForm onSubmitColor={handleAddColor} />
-      {colors.map((color) => (
+      {selectedColors.map((color) => (
         <Color key={color.id} color={color} onDeleteColor={handleDeleteColor} onEditColor={handleEditColor} />
       ))}
-      {colors.length === 0 && <p>Please add some new colors.</p>}
+      {selectedColors.length === 0 && <p>Please add some new colors.</p>}
     </>
   );
 }
