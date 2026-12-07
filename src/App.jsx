@@ -62,10 +62,33 @@ setThemes(updatedThemes);
 
     setColors(updateColors);
   }
+
+function handleAddTheme(newTheme) {
+  const themeWithId = {
+    id: nanoid(),
+    name: newTheme.name,
+    colors: []
+  }
+  const updatedThemes = [themeWithId, ...themes];
+  setThemes(updatedThemes);
+  setSelectedThemeId(themeWithId.id);
+}
+
+function handleEditTheme(updatedTheme) {
+  const updatedThemes = themes.map((theme) => {
+    if (theme.id === selectedThemeId) {
+      return { ...theme, name: updatedTheme.name };
+    } else {
+      return theme;
+    }
+  });
+  setThemes(updatedThemes);
+}
+
   return (
     <>
       <h2>Theme Creator</h2>
-      <ThemeSelector themes={themes} selectedThemeId={selectedThemeId} onSelectTheme={setSelectedThemeId}/>
+      <ThemeSelector themes={themes} selectedThemeId={selectedThemeId} onSelectTheme={setSelectedThemeId} onAddTheme={handleAddTheme} onEditTheme={handleEditTheme} />
       <ColorForm onSubmitColor={handleAddColor} />
       {selectedColors.map((color) => (
         <Color key={color.id} color={color} onDeleteColor={handleDeleteColor} onEditColor={handleEditColor} />
